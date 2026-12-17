@@ -153,9 +153,9 @@ export const ACTIVE_CAMPAIGN: PopupCampaign = {
   },
 };
 
-// ─── Oferta do końca roku: pasek i karta GSP 45 S w modalu (tylko PL) ─────────
-// Sprawdzana w przeglądarce przy otwarciu modala, więc od `endsAt` znika sama,
-// bez przebudowy strony. Wcześniejsze wyłączenie: enabled: false.
+// ─── Oferta do końca roku: modal (tylko PL) i podstrona /promocja ─────────────
+// Modal sprawdza datę w przeglądarce, a /promocja na serwerze przy każdym wejściu,
+// więc od `endsAt` oferta znika sama, bez przebudowy. Wcześniejsze wyłączenie: enabled: false.
 // Rabat i finansowanie podał Jakub (12.2026). Hasła akcji Pactur/Colimatic dalej bez rabatów.
 
 interface YearEndOption {
@@ -180,7 +180,8 @@ export interface YearEndCopy {
   footnoteContact: string;
   footnoteContactLink: string;
   contactHref: string;
-  inquiryMessage: string; // wpisywana do formularza GSP po kliknięciu „Zapytaj o warunki”
+  pageHref: string;       // podstrona oferty (/promocja)
+  detailsLink: string;
 }
 
 export const YEAR_END_OFFER: {
@@ -208,13 +209,13 @@ export const YEAR_END_OFFER: {
       ],
       validity: 'Oferta ważna dla zamówień złożonych do 31.12.2026.',
       cta: 'Zapytaj o warunki',
-      href: '/maszyny/poziome-maszyny-pakujace/gsp-45-s?oferta=koniec-roku-2026#zapytaj',
+      href: '/promocja?temat=gsp-45-s#zapytaj',
       footnoteSale: 'Rabat 5% nie obejmuje maszyn z przeceny do wyczerpania zapasów',
       footnoteContact: 'Szczegóły i warunki ustalamy indywidualnie —',
       footnoteContactLink: 'zapraszamy do kontaktu',
       contactHref: '/kontakt',
-      inquiryMessage:
-        'Proszę o warunki oferty do 31.12.2026 na GSP 45 S: leasing 102% albo 60% przy zamówieniu i 40% w 10 nieoprocentowanych ratach.',
+      pageHref: '/promocja',
+      detailsLink: 'Szczegóły oferty',
     },
   },
 };

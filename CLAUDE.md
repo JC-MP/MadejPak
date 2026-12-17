@@ -46,6 +46,7 @@
 | `/maszyny/workowanie` | Workowanie, BigBag |
 | `/maszyny/owijarki-do-palet` | Owijarki palet |
 | `/maszyny/gotowe-linie-pakujace` | Gotowe linie |
+| `/promocja` | Aktualne promocje (cel reklam): do 31.12.2026 rabat 5% i finansowanie GSP 45 S, potem sama pokazuje „oferta zakończona” + przecenę Pactur/THERA. Tylko PL (`/en/promocja` → 307 na `/en`), `noindex`, bez wpisu w sitemapie |
 | `/coboty-w-akcji` | Akcja zakończona 4.11.2026: strona z podziękowaniem, `noindex`, bez linków z serwisu i bez wpisu w sitemapie |
 | `/poradnik` | Poradnik (AEO/GEO): pytania z krótką odpowiedzią na początku, FAQPage + Article; treść w `data/guideData.ts` |
 | `/kontakt` | Formularz kontaktowy |
@@ -134,7 +135,8 @@ chronią rozwiązania konstrukcyjne przed konkurencją. To decyzja biznesowa, ni
 - Akcje są też wpisami na `/targi-i-wydarzenia` i na stronie głównej: `data/eventsData.ts`, `eventType: 'promocja'` (teksty EN: `data/eventsDataEn.ts`). **Nie oznaczać ich schematem `Event`.**
 - Hasło akcji Pactur/Colimatic podajemy bez kwot, rabatów, liczby sztuk i terminów dostawy.
 - **Oferta do końca roku 2026** (`YEAR_END_OFFER` w `data/campaignData.ts`, `components/campaign/YearEndOffer.tsx`): na górze modalu (tylko PL) pasek „5% rabatu”, karta GSP 45 S z finansowaniem i przypis pod sekcją. Treść i 5% podał Jakub.
-  Data sprawdzana w przeglądarce, więc od `endsAt` (1.01.2027 00:00) oferta znika sama, bez deployu; modal wraca do samych Pactur i THERA. Przycisk prowadzi do `gsp-45-s?oferta=koniec-roku-2026#zapytaj`, a `LeadForm` wpisuje wtedy do wiadomości, o którą ofertę chodzi.
+  Modal sprawdza datę w przeglądarce, a `/promocja` na serwerze przy każdym wejściu (`force-dynamic`), więc od `endsAt` (1.01.2027 00:00) oferta znika sama, bez deployu; modal wraca do samych Pactur i THERA.
+  Podstrona oferty: `/promocja` (`app/promocja/page.tsx`, formularz z wyborem tematu `components/campaign/PromoInquiry.tsx`, `?temat=gsp-45-s|rabat|przecena|inne`). Modal linkuje do niej („Szczegóły oferty”, „Zapytaj o warunki”).
 
 ## Paletyzacja i kartonowanie
 

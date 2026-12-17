@@ -136,7 +136,7 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
         <Box sx={{ width: '100%', overflowY: 'auto', overscrollBehavior: 'contain' }}>
           {yearEnd && (
             <>
-              <YearEndBand copy={yearEnd} showExclusion={saleNames.length > 0} headingId={yearEndId} />
+              <YearEndBand copy={yearEnd} showExclusion={saleNames.length > 0} headingId={yearEndId} onNavigate={close} />
               <Box sx={{ px: { xs: 1.5, sm: 3.5 }, pt: { xs: 1.5, sm: 2.25 }, pb: { xs: 2, sm: 2.75 } }}>
                 <YearEndMachineCard copy={yearEnd} onNavigate={close} />
               </Box>

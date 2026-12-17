@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       // ── stare 404: błędne linki zewnętrzne jako ścieżki ──────────────────────
       { source: '/www.essegi.com/:path*', destination: '/partnerzy', permanent: true },
       { source: '/www.gsp.it/:path*',     destination: '/partnerzy', permanent: true },
+      // ── /promocja jest tylko po polsku: przełącznik języka nie może trafić na 404 ──
+      { source: '/en/promocja', destination: '/en', permanent: false },
     ];
   },
   async headers() {

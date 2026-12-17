@@ -10,7 +10,8 @@ import type { YearEndCopy } from '@/data/campaignData';
 const ACCENT = '#E8610A';
 const BAND_BG = '#15171B';
 
-export function YearEndBand({ copy, showExclusion, headingId }: { copy: YearEndCopy; showExclusion: boolean; headingId: string }) {
+// `onNavigate` podany = pasek w modalu: pokazuje link do podstrony oferty i zamyka modal po kliknięciu.
+export function YearEndBand({ copy, showExclusion, headingId, onNavigate }: { copy: YearEndCopy; showExclusion: boolean; headingId: string; onNavigate?: () => void }) {
   return (
     <Box sx={{ bgcolor: BAND_BG, color: '#fff', borderTop: `3px solid ${ACCENT}`, px: { xs: 6, sm: 7 }, py: { xs: 1.5, md: 2 }, textAlign: 'center' }}>
       <Typography id={headingId} component="h2" sx={{ color: 'inherit', lineHeight: 1.25 }}>
@@ -25,6 +26,19 @@ export function YearEndBand({ copy, showExclusion, headingId }: { copy: YearEndC
         <Typography sx={{ fontSize: { xs: '0.74rem', sm: '0.8rem' }, lineHeight: 1.4, color: 'rgba(255,255,255,0.72)', mt: 0.5 }}>
           {copy.excludesSale}
         </Typography>
+      )}
+      {onNavigate && (
+        <Box
+          component={Link}
+          href={copy.pageHref}
+          onClick={onNavigate}
+          sx={{
+            display: 'inline-block', mt: 0.75, fontSize: { xs: '0.78rem', sm: '0.84rem' }, fontWeight: 700, color: '#fff',
+            textDecorationColor: '#FF9A52', textUnderlineOffset: '3px', '&:hover': { color: '#FF9A52' },
+          }}
+        >
+          {copy.detailsLink} →
+        </Box>
       )}
     </Box>
   );
