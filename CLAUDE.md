@@ -132,7 +132,9 @@ chronią rozwiązania konstrukcyjne przed konkurencją. To decyzja biznesowa, ni
 - **Wyłączenie modala:** `enabled: false` w `ACTIVE_CAMPAIGN`. **Nowa kampania:** nowy `id` i treści w `content`.
 - **Maszyna sprzedana:** `promo: false` w `CAMPAIGN_MACHINES` (hasło znika z modala, podstrony, formularza i meta description, a wpis z listy wydarzeń).
 - Akcje są też wpisami na `/targi-i-wydarzenia` i na stronie głównej: `data/eventsData.ts`, `eventType: 'promocja'` (teksty EN: `data/eventsDataEn.ts`). **Nie oznaczać ich schematem `Event`.**
-- Hasło promocji podajemy bez kwot, rabatów, liczby sztuk i terminów dostawy.
+- Hasło akcji Pactur/Colimatic podajemy bez kwot, rabatów, liczby sztuk i terminów dostawy.
+- **Oferta do końca roku 2026** (`YEAR_END_OFFER` w `data/campaignData.ts`, `components/campaign/YearEndOffer.tsx`): na górze modalu (tylko PL) pasek „5% rabatu”, karta GSP 45 S z finansowaniem i przypis pod sekcją. Treść i 5% podał Jakub.
+  Data sprawdzana w przeglądarce, więc od `endsAt` (1.01.2027 00:00) oferta znika sama, bez deployu; modal wraca do samych Pactur i THERA. Przycisk prowadzi do `gsp-45-s?oferta=koniec-roku-2026#zapytaj`, a `LeadForm` wpisuje wtedy do wiadomości, o którą ofertę chodzi.
 
 ## Paletyzacja i kartonowanie
 

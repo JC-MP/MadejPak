@@ -6,7 +6,8 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import PromoBanner from '@/components/campaign/PromoBanner';
-import { ACTIVE_CAMPAIGN, PROMO_COPY, PROMO_RED, type CampaignLang } from '@/data/campaignData';
+import { YearEndBand, YearEndMachineCard, YearEndFootnote } from '@/components/campaign/YearEndOffer';
+import { ACTIVE_CAMPAIGN, CAMPAIGN_MACHINES, PROMO_COPY, PROMO_RED, YEAR_END_OFFER, isYearEndOfferActive, type CampaignLang } from '@/data/campaignData';
 
 const ACCENT = '#E8610A';
 
@@ -20,10 +21,13 @@ const pillSx = {
 export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
+  const yearEndId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const campaign = ACTIVE_CAMPAIGN;
-  const seenKey = `mp-campaign-seen-${campaign.id}`;
+  // Oferta do końca roku: data sprawdzana w przeglądarce, więc po `endsAt` znika bez przebudowy.
+  const [yearEnd] = useState(() => (isYearEndOfferActive() ? YEAR_END_OFFER.content[lang] ?? null : null));
+  const seenKey = `mp-campaign-seen-${campaign.id}${yearEnd ? `+${YEAR_END_OFFER.id}` : ''}`;
 
   const close = useCallback(() => {
     setOpen(false);
@@ -74,6 +78,7 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
   const promo = PROMO_COPY[lang];
   const anyPromo = copy.products.some((p) => p.promo);
   const allPromo = copy.products.every((p) => p.promo);
+  const saleNames = Object.values(CAMPAIGN_MACHINES).filter((m) => m.promo).map((m) => m.name);
 
   return (
     <Box
@@ -91,7 +96,7 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
+        aria-labelledby={yearEnd ? `${yearEndId} ${titleId}` : titleId}
         onClick={(e) => e.stopPropagation()}
         sx={{
           position: 'relative', display: 'flex', width: '100%', maxWidth: 880, maxHeight: '100%',
@@ -115,9 +120,11 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
           sx={{
             position: 'absolute', top: 10, right: 10, zIndex: 2,
             width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            borderRadius: '50%', border: 'none', bgcolor: 'rgba(0,0,0,0.62)', color: '#fff',
-            cursor: 'pointer', transition: 'background-color 0.15s ease',
-            '&:hover': { bgcolor: 'rgba(0,0,0,0.85)' },
+            borderRadius: '50%', color: '#fff', cursor: 'pointer', transition: 'background-color 0.15s ease',
+            // Na ciemnym pasku oferty końca roku ciemne kółko byłoby niewidoczne.
+            ...(yearEnd
+              ? { border: '1px solid rgba(255,255,255,0.35)', bgcolor: 'rgba(255,255,255,0.12)', '&:hover': { bgcolor: 'rgba(255,255,255,0.24)' } }
+              : { border: 'none', bgcolor: 'rgba(0,0,0,0.62)', '&:hover': { bgcolor: 'rgba(0,0,0,0.85)' } }),
             '&:focus-visible': { outline: `2px solid ${ACCENT}`, outlineOffset: 2 },
           }}
         >
@@ -127,6 +134,14 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
         </Box>
 
         <Box sx={{ width: '100%', overflowY: 'auto', overscrollBehavior: 'contain' }}>
+          {yearEnd && (
+            <>
+              <YearEndBand copy={yearEnd} showExclusion={saleNames.length > 0} headingId={yearEndId} />
+              <Box sx={{ px: { xs: 1.5, sm: 3.5 }, pt: { xs: 1.5, sm: 2.25 }, pb: { xs: 2, sm: 2.75 } }}>
+                <YearEndMachineCard copy={yearEnd} onNavigate={close} />
+              </Box>
+            </>
+          )}
           {anyPromo && <PromoBanner lang={lang} sx={{ px: { xs: 4.5, sm: 6 } }} />}
           <Box sx={{ px: { xs: 2, sm: 3.5 }, pt: { xs: 1.75, sm: 2.75 }, pb: { xs: 1.5, sm: 2.25 }, pr: anyPromo ? { xs: 2, sm: 3.5 } : { xs: 7, sm: 8 }, textAlign: anyPromo ? 'center' : 'left' }}>
             <Typography
@@ -192,6 +207,12 @@ export default function CampaignPopup({ lang = 'pl' }: { lang?: CampaignLang }) 
               </Box>
             ))}
           </Box>
+
+          {yearEnd && (
+            <Box sx={{ px: { xs: 2, sm: 3.5 }, pt: { xs: 1.5, sm: 2 } }}>
+              <YearEndFootnote copy={yearEnd} saleNames={saleNames} onNavigate={close} />
+            </Box>
+          )}
 
           <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', gap: { xs: 0.75, sm: 3 }, px: { xs: 2, sm: 3.5 }, pt: { xs: 1.5, sm: 2.25 }, pb: { xs: 1.75, sm: 2.75 } }}>
             <Typography sx={{ fontSize: { xs: '0.72rem', sm: '0.78rem' }, lineHeight: 1.5, color: 'var(--dim-55)' }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -13,6 +13,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
 import Link from 'next/link';
 import emailjs from '@emailjs/browser';
+import { YEAR_END_OFFER, isYearEndOfferActive } from '@/data/campaignData';
 
 const EJS_SERVICE  = 'service_aso22qi';
 const EJS_TEMPLATE = 'template_ppuo1ll';
@@ -64,6 +65,15 @@ export default function LeadForm({ defaultModel = '' }: { defaultModel?: string 
   const [form, setForm] = useState<Form>({ ...EMPTY, model: defaultModel });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [state, setState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  // Wejście z karty GSP 45 S w modalu strony głównej (?oferta=koniec-roku-2026):
+  // wpisujemy do wiadomości, o którą ofertę chodzi, dopóki oferta trwa.
+  useEffect(() => {
+    const offer = new URLSearchParams(window.location.search).get('oferta');
+    const text = YEAR_END_OFFER.content.pl?.inquiryMessage;
+    if (offer !== YEAR_END_OFFER.id || !text || !isYearEndOfferActive()) return;
+    setForm(prev => (prev.message ? prev : { ...prev, message: text }));
+  }, []);
 
   function set(field: keyof Form, value: string | boolean) {
     setForm(prev => ({ ...prev, [field]: value }));

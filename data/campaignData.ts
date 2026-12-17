@@ -152,3 +152,73 @@ export const ACTIVE_CAMPAIGN: PopupCampaign = {
     },
   },
 };
+
+// ─── Oferta do końca roku: pasek i karta GSP 45 S w modalu (tylko PL) ─────────
+// Sprawdzana w przeglądarce przy otwarciu modala, więc od `endsAt` znika sama,
+// bez przebudowy strony. Wcześniejsze wyłączenie: enabled: false.
+// Rabat i finansowanie podał Jakub (12.2026). Hasła akcji Pactur/Colimatic dalej bez rabatów.
+
+interface YearEndOption {
+  strong: string;
+  rest: string;
+}
+
+export interface YearEndCopy {
+  until: string;
+  headline: string;
+  headlineRest: string;
+  excludesSale: string;
+  machineTitle: string;
+  image: string;
+  imageAlt: string;
+  intro: string;
+  options: YearEndOption[];
+  validity: string;
+  cta: string;
+  href: string;
+  footnoteSale: string;   // + nazwy maszyn z `promo: true` w nawiasie
+  footnoteContact: string;
+  footnoteContactLink: string;
+  contactHref: string;
+  inquiryMessage: string; // wpisywana do formularza GSP po kliknięciu „Zapytaj o warunki”
+}
+
+export const YEAR_END_OFFER: {
+  id: string;
+  enabled: boolean;
+  endsAt: string; // od tej chwili oferta znika (czas polski)
+  content: Partial<Record<CampaignLang, YearEndCopy>>;
+} = {
+  id: 'koniec-roku-2026',
+  enabled: true,
+  endsAt: '2027-01-01T00:00:00+01:00',
+  content: {
+    pl: {
+      until: 'Do 31 grudnia 2026:',
+      headline: '5% rabatu',
+      headlineRest: 'na wszystkie maszyny i preferencyjne warunki zakupu.',
+      excludesSale: 'Nie dotyczy maszyn z przeceny poniżej.',
+      machineTitle: 'Pozioma maszyna pakująca GSP 45 S',
+      image: '/images/machines/flowpack-gsp-45s-page.jpg',
+      imageAlt: 'GSP 45 S, pozioma maszyna pakująca flow pack',
+      intro: 'Do wyboru dwie formy finansowania:',
+      options: [
+        { strong: 'leasing 102%:', rest: ' łączny koszt leasingu to 102% wartości netto maszyny,' },
+        { strong: '60% wartości przy zamówieniu,', rest: ' pozostałe 40% w 10 nieoprocentowanych ratach miesięcznych.' },
+      ],
+      validity: 'Oferta ważna dla zamówień złożonych do 31.12.2026.',
+      cta: 'Zapytaj o warunki',
+      href: '/maszyny/poziome-maszyny-pakujace/gsp-45-s?oferta=koniec-roku-2026#zapytaj',
+      footnoteSale: 'Rabat 5% nie obejmuje maszyn z przeceny do wyczerpania zapasów',
+      footnoteContact: 'Szczegóły i warunki ustalamy indywidualnie —',
+      footnoteContactLink: 'zapraszamy do kontaktu',
+      contactHref: '/kontakt',
+      inquiryMessage:
+        'Proszę o warunki oferty do 31.12.2026 na GSP 45 S: leasing 102% albo 60% przy zamówieniu i 40% w 10 nieoprocentowanych ratach.',
+    },
+  },
+};
+
+export function isYearEndOfferActive(now: Date = new Date()): boolean {
+  return YEAR_END_OFFER.enabled && now < new Date(YEAR_END_OFFER.endsAt);
+}
